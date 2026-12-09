@@ -1,998 +1,1055 @@
+
 <!DOCTYPE html>
-<html lang="ms" class="scroll-smooth">
+<html lang="ms">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal e-Sijil | Antologi Puisi Antarabangsa - PERRUAS</title>
-    
-    <!-- Memuatkan Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                    },
-                    colors: {
-                        pastel: {
-                            cream: '#FDFBF7',
-                            sand: '#F5EFE6',
-                            mint: '#E3F2ED',
-                            mintDark: '#3A7D6C',
-                            peach: '#FCECE3',
-                            peachDark: '#C86D51',
-                            lavender: '#EFEBF9',
-                            lavenderDark: '#6B5B95',
-                            gold: '#D4C28E',
-                            slate: '#334155',
-                        }
-                    }
-                }
-            }
+<title>Portal e-Sijil | Antologi Puisi Antarabangsa - PERRUAS</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Plus Jakarta Sans', 'sans-serif'],
+        serif: ['Playfair Display', 'serif']
+      },
+      colors: {
+        pastel: {
+          cream: '#FDFBF7',
+          sand: '#F5EFE6',
+          mint: '#E3F2ED',
+          mintDark: '#3A7D6C',
+          peach: '#FCECE3',
+          peachDark: '#C86D51',
+          lavender: '#EFEBF9',
+          lavenderDark: '#6B5B95',
+          gold: '#D4C28E'
         }
-    </script>
-</head>
-<body class="bg-pastel-cream text-slate-700 antialiased min-h-screen flex flex-col selection:bg-pastel-mintDark selection:text-white">
-
-    <!-- Bar Navigasi Atas (Warna Pastel Lembut + Logo PERRUAS) -->
-    <header class="bg-white/90 backdrop-blur-md text-slate-800 border-b border-stone-200/80 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-3.5">
-                <!-- Logo PERRUAS (SVG resolusi tinggi & fail perruas.webp) -->
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-sm border border-stone-200 flex items-center justify-center overflow-hidden shrink-0 p-0.5">
-                    <img src="perruas.webp" 
-                         alt="Logo PERRUAS" 
-                         class="w-full h-full object-contain rounded-full"
-                         onerror="this.style.display='none'; document.getElementById('perruasSvgFallback').classList.remove('hidden');">
-                    <!-- SVG Logo PERRUAS tepat mengikut identiti rasmi sebagai sandaran serta-merta -->
-                    <svg id="perruasSvgFallback" viewBox="0 0 200 200" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <path id="topArc" d="M 32,100 A 68,68 0 1,1 168,100" />
-                            <path id="bottomArc" d="M 28,105 A 72,72 0 0,0 172,105" />
-                        </defs>
-                        <circle cx="100" cy="100" r="96" fill="#C9BC88" stroke="#A69863" stroke-width="4"/>
-                        <circle cx="100" cy="100" r="60" fill="#1C2B2D"/>
-                        <!-- Bintang Berwarna 5 Kelopak di Tengah -->
-                        <path d="M100,52 L112,82 L144,82 L118,101 L128,132 L100,113 L72,132 L82,101 L56,82 L88,82 Z" fill="#FFFFFF"/>
-                        <path d="M100,52 L112,82 L88,82 Z" fill="#F97316"/>
-                        <path d="M144,82 L118,101 L112,82 Z" fill="#7E22CE"/>
-                        <path d="M128,132 L100,113 L118,101 Z" fill="#2563EB"/>
-                        <path d="M72,132 L82,101 L100,113 Z" fill="#65A30D"/>
-                        <path d="M56,82 L88,82 L82,101 Z" fill="#EAB308"/>
-                        <text font-family="serif" font-weight="bold" font-size="25" fill="#1C2B2D" letter-spacing="3">
-                            <textPath href="#topArc" startOffset="50%" text-anchor="middle">PERRUAS</textPath>
-                        </text>
-                        <text font-family="sans-serif" font-weight="bold" font-size="11.5" fill="#1C2B2D">
-                            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">★ Memberi Ruang Maju Bersama ★</textPath>
-                        </text>
-                    </svg>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="font-serif font-bold text-lg sm:text-xl tracking-wide text-slate-800 leading-tight">Portal e-Sijil</h1>
-                        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-pastel-sand text-amber-900 text-[10px] font-bold tracking-wider uppercase border border-amber-200/70">PERRUAS</span>
-                    </div>
-                    <p class="text-xs sm:text-sm font-medium text-pastel-mintDark">Antologi Puisi Antarabangsa</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2 sm:gap-3">
-                <a href="https://drive.google.com/drive/folders/1aFrvrukt61_tNQrQIutF0Ix29fNWvNgR?usp=sharing" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pastel-mint hover:bg-emerald-100/80 text-pastel-mintDark text-xs font-semibold transition border border-emerald-200/80">
-                    <i data-lucide="folder-open" class="w-4 h-4"></i>
-                    <span>Folder Induk GD</span>
-                </a>
-                <button onclick="toggleAdminModal(true)" 
-                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pastel-sand hover:bg-amber-100/70 text-slate-700 text-xs font-semibold transition border border-stone-200"
-                        title="Konfigurasi Pautan Google Drive / API">
-                    <i data-lucide="settings" class="w-4 h-4 text-pastel-peachDark"></i>
-                    <span class="hidden md:inline">Tetapan Admin GD</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Bahagian Hero & Carian Utama (Tema Pastel Lembut & Tenang) -->
-    <main class="flex-grow">
-        <section class="relative bg-gradient-to-br from-pastel-mint via-pastel-cream to-pastel-peach text-slate-800 pt-10 pb-20 px-4 sm:px-6 overflow-hidden border-b border-stone-200/60">
-            <!-- Corak Geometri Pastel Halus Latar Belakang -->
-            <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px;"></div>
-            
-            <div class="max-w-3xl mx-auto text-center relative z-10">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 border border-stone-200 text-pastel-mintDark text-xs font-bold mb-4 shadow-sm">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
-                    Antologi Puisi Antarabangsa &bull; PERRUAS
-                </span>
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-4 leading-tight text-slate-800">
-                    Carian Sijil Penyertaan & Penghargaan
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-                    Pilih kategori puisi anda dan taipkan nama (tidak semestinya nama penuh) untuk memaparkan serta memuat turun sijil terus daripada Google Drive.
-                </p>
-
-                <!-- Kad Kawalan Carian -->
-                <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 shadow-xl shadow-stone-200/60 text-slate-800 border border-stone-200/80 text-left">
-                    
-                    <!-- Langkah 1: Pilihan Kategori Pantun -->
-                    <div class="mb-5">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
-                            1. Pilih Kategori Pantun
-                        </label>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="categorySelector">
-                            <button type="button" onclick="selectCategory('ALL')" data-cat="ALL"
-                                class="cat-btn active flex items-center justify-center gap-2 p-3 rounded-2xl border-2 border-pastel-mintDark bg-pastel-mint/70 text-slate-800 font-semibold text-sm transition">
-                                <i data-lucide="layers" class="w-4 h-4 text-pastel-mintDark"></i>
-                                <span>Semua Kategori</span>
-                            </button>
-                            <button type="button" onclick="selectCategory('MAJLIS')" data-cat="MAJLIS"
-                                class="cat-btn flex items-center justify-center gap-2 p-3 rounded-2xl border-2 border-stone-200/80 hover:border-amber-300 bg-pastel-cream/50 text-slate-700 font-semibold text-sm transition">
-                                <i data-lucide="mic-2" class="w-4 h-4 text-pastel-peachDark"></i>
-                                <span>Pantun Majlis</span>
-                            </button>
-                            <button type="button" onclick="selectCategory('TALIBUN')" data-cat="TALIBUN"
-                                class="cat-btn flex items-center justify-center gap-2 p-3 rounded-2xl border-2 border-stone-200/80 hover:border-purple-300 bg-pastel-cream/50 text-slate-700 font-semibold text-sm transition">
-                                <i data-lucide="scroll-text" class="w-4 h-4 text-pastel-lavenderDark"></i>
-                                <span>Pantun Talibun</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Langkah 2: Input Carian Nama -->
-                    <div>
-                        <label for="searchInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                            2. Taip Nama Peserta (Sebahagian atau Penuh)
-                        </label>
-                        <div class="relative flex items-center">
-                            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none"></i>
-                            <input type="text" 
-                                   id="searchInput" 
-                                   oninput="handleSearch()"
-                                   placeholder="Contoh: Ahmad, Siti, Aisyah, Zulkifli..." 
-                                   autocomplete="off"
-                                   class="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-2xl bg-pastel-cream border-2 border-stone-200 focus:border-pastel-mintDark focus:bg-white focus:outline-none text-base sm:text-lg font-medium text-slate-800 placeholder:text-slate-400 transition">
-                            <button id="clearBtn" 
-                                    onclick="clearSearch()" 
-                                    class="hidden absolute right-3 p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-stone-200/60 transition"
-                                    title="Padam Carian">
-                                <i data-lucide="x" class="w-5 h-5"></i>
-                            </button>
-                        </div>
-                        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                            <span id="statusIndicator" class="flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                Pangkalan data sedia (Carian masa nyata)
-                            </span>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="showAllNames()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white hover:bg-slate-700 font-semibold transition inline-flex items-center gap-1">
-                                    <i data-lucide="list" class="w-3.5 h-3.5"></i>
-                                    <span>Papar Semua Nama</span>
-                                </button>
-                                <span>Atau cuba:</span>
-                                <button type="button" onclick="quickFill('Aisyah')" class="px-2.5 py-0.5 rounded-lg bg-pastel-mint text-pastel-mintDark hover:bg-emerald-100 font-semibold transition">Aisyah</button>
-                                <button type="button" onclick="quickFill('Hafiz')" class="px-2.5 py-0.5 rounded-lg bg-pastel-peach text-pastel-peachDark hover:bg-orange-100 font-semibold transition">Hafiz</button>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Bahagian Paparan Keputusan Carian -->
-        <section class="max-w-5xl mx-auto px-4 sm:px-6 -mt-8 pb-16 relative z-20">
-            
-            <!-- Ringkasan Hasil Carian -->
-            <div id="resultsHeader" class="hidden mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white px-5 py-3.5 rounded-2xl shadow-sm border border-stone-200/80">
-                <p class="text-sm font-medium text-slate-700" id="resultsCountText">
-                    Menunjukkan 0 rekod sijil
-                </p>
-                <div class="flex items-center gap-2 text-xs text-pastel-mintDark font-medium">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    <span>Sijil Digital Rasmi PERRUAS</span>
-                </div>
-            </div>
-
-            <!-- Keadaan Awal (Sebelum Taip) -->
-            <div id="initialState" class="bg-white rounded-3xl p-8 sm:p-12 text-center shadow-sm border border-stone-200/80">
-                <div class="w-16 h-16 rounded-2xl bg-pastel-mint text-pastel-mintDark flex items-center justify-center mx-auto mb-4">
-                    <i data-lucide="file-search" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-1">Masukkan Nama Anda atau Papar Semua Senarai</h3>
-                <p class="text-sm text-slate-500 max-w-md mx-auto mb-6">
-                    Sistem akan menapis senarai sijil <strong>Antologi Puisi Antarabangsa</strong> daripada folder Google Drive <strong>Pantun Majlis</strong> dan <strong>Pantun Talibun</strong> secara automatik sebaik sahaja anda menaip.
-                </p>
-                <div class="inline-flex flex-wrap justify-center gap-3 text-xs">
-                    <button type="button" onclick="showAllNames()"
-                       class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pastel-mintDark hover:opacity-90 text-white font-semibold transition shadow-sm">
-                        <i data-lucide="users" class="w-4 h-4"></i>
-                        Papar Semua Senarai Nama (<span id="initialTotalCount">10</span>)
-                    </button>
-                    <a href="https://drive.google.com/drive/folders/1aFrvrukt61_tNQrQIutF0Ix29fNWvNgR?usp=sharing" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pastel-sand hover:bg-amber-100/80 text-slate-700 font-semibold transition border border-stone-200">
-                        <i data-lucide="external-link" class="w-4 h-4 text-pastel-peachDark"></i>
-                        Buka Terus Folder Google Drive
-                    </a>
-                    <button type="button" onclick="toggleAdminModal(true)"
-                       class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pastel-mint hover:bg-emerald-100 text-pastel-mintDark font-semibold transition border border-emerald-200">
-                        <i data-lucide="lock" class="w-4 h-4"></i>
-                        Segerak (Sync) Semua Nama GD
-                    </button>
-                </div>
-            </div>
-
-            <!-- Grid Kad Keputusan Sijil -->
-            <div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Kad sijil dijana melalui JavaScript -->
-            </div>
-
-            <!-- Keadaan Tiada Rekod Dijumpai -->
-            <div id="emptyState" class="hidden bg-white rounded-3xl p-8 sm:p-12 text-center shadow-sm border border-stone-200/80">
-                <div class="w-16 h-16 rounded-2xl bg-pastel-peach text-pastel-peachDark flex items-center justify-center mx-auto mb-4">
-                    <i data-lucide="user-x" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-1">Tiada Sijil Dijumpai</h3>
-                <p class="text-sm text-slate-500 max-w-md mx-auto mb-6">
-                    Tiada nama yang sepadan dengan "<span id="searchedQueryDisplay" class="font-semibold text-slate-800"></span>" dalam kategori ini. Cuba gunakan kata kunci nama yang lebih ringkas atau tukar kepada <strong>Semua Kategori</strong>.
-                </p>
-                <div class="flex flex-wrap justify-center gap-3">
-                    <button onclick="selectCategory('ALL')" class="px-4 py-2.5 rounded-xl bg-pastel-mintDark hover:opacity-90 text-white text-sm font-semibold transition">
-                        Cari Dalam Semua Kategori
-                    </button>
-                    <a href="https://drive.google.com/drive/folders/1aFrvrukt61_tNQrQIutF0Ix29fNWvNgR?usp=sharing" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-stone-300 hover:bg-pastel-cream text-slate-700 text-sm font-semibold transition">
-                        <i data-lucide="folder-search" class="w-4 h-4"></i>
-                        Semak Manual di Google Drive
-                    </a>
-                </div>
-            </div>
-
-        </section>
-    </main>
-
-    <!-- Modal Pratonton & Muat Turun Sijil -->
-    <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div class="bg-white rounded-3xl w-full max-w-4xl shadow-2xl overflow-hidden border border-stone-200 my-auto">
-            <!-- Header Modal Pastel -->
-            <div class="px-5 py-4 bg-gradient-to-r from-pastel-mint via-pastel-cream to-pastel-peach text-slate-800 border-b border-stone-200 flex items-center justify-between">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center shrink-0">
-                        <i data-lucide="award" class="w-5 h-5 text-pastel-peachDark"></i>
-                    </div>
-                    <div class="truncate">
-                        <h3 id="modalCertName" class="font-bold text-sm sm:text-base truncate text-slate-800">Nama Peserta</h3>
-                        <p id="modalCertCategory" class="text-xs text-slate-600 truncate">Kategori Pertandingan</p>
-                    </div>
-                </div>
-                <button onclick="closePreviewModal()" class="p-2 rounded-xl bg-white/80 hover:bg-white text-slate-600 transition border border-stone-200">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Kandungan Pratonton Sijil -->
-            <div class="p-4 sm:p-6 bg-pastel-cream max-h-[70vh] overflow-y-auto">
-                <div id="certCanvasContainer" class="bg-white rounded-2xl shadow-sm border-4 border-double border-amber-300 p-6 sm:p-10 text-center relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-24 h-24 border-t-4 border-l-4 border-pastel-mintDark/40 rounded-tl-lg m-3"></div>
-                    <div class="absolute bottom-0 right-0 w-24 h-24 border-b-4 border-r-4 border-pastel-mintDark/40 rounded-br-lg m-3"></div>
-                    
-                    <!-- Logo PERRUAS kecil di bahagian atas sijil -->
-                    <div class="w-16 h-16 mx-auto mb-3 rounded-full overflow-hidden border border-stone-200 shadow-sm">
-                        <img src="perruas.webp" alt="Logo PERRUAS" class="w-full h-full object-contain" onerror="this.style.display='none'">
-                    </div>
-
-                    <p class="text-xs uppercase tracking-[0.22em] text-pastel-mintDark font-bold mb-1">Persatuan PERRUAS &bull; Memberi Ruang Maju Bersama</p>
-                    <h4 class="font-serif text-2xl sm:text-4xl font-bold text-slate-800 mb-1">SIJIL PENGHARGAAN</h4>
-                    <p class="text-xs sm:text-sm text-slate-500 mb-5">Dengan sukacitanya diperakukan bahawa</p>
-                    
-                    <div class="py-3 px-6 bg-pastel-mint/50 rounded-2xl border border-emerald-200/70 inline-block max-w-full mb-5">
-                        <p id="previewFullName" class="font-serif text-xl sm:text-3xl font-bold text-slate-800 uppercase tracking-wide break-words">
-                            NAMA PESERTA
-                        </p>
-                    </div>
-
-                    <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed mb-6">
-                        telah menyertai dengan jayanya dalam program <br>
-                        <strong class="text-slate-800">Antologi Puisi Antarabangsa</strong><br>
-                        bagi kategori <strong id="previewCategoryBadge" class="text-pastel-mintDark text-base sm:text-lg">Pantun Majlis</strong><br>
-                        dan menunjukkan komitmen cemerlang dalam memartabatkan warisan sastera dan puisi.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-stone-200 text-xs text-slate-500">
-                        <div class="text-center sm:text-left">
-                            <p class="font-semibold text-slate-700">No. Siri Sijil:</p>
-                            <p id="previewSerialNo" class="font-mono text-pastel-mintDark font-bold">SIJIL-2026-001</p>
-                        </div>
-                        <div class="px-3.5 py-1.5 rounded-xl bg-pastel-mint text-pastel-mintDark font-semibold border border-emerald-200/80">
-                            ✓ Rekod Disahkan Dalam Google Drive
-                        </div>
-                        <div class="text-center sm:text-right">
-                            <p class="font-semibold text-slate-700">Pengerusi Jawatankuasa</p>
-                            <p class="italic font-serif text-slate-600">Antologi Puisi Antarabangsa</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Iframe Google Drive Sebenar -->
-                <div id="gdIframeWrapper" class="hidden w-full h-[55vh] rounded-2xl overflow-hidden border border-stone-300 bg-white">
-                    <iframe id="gdPreviewIframe" class="w-full h-full" frameborder="0" allow="autoplay"></iframe>
-                </div>
-            </div>
-
-            <!-- Footer Modal & Butang Muat Turun -->
-            <div class="px-5 py-4 bg-white border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
-                <button onclick="copyShareLink()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pastel-sand hover:bg-amber-100/80 text-slate-700 text-xs sm:text-sm font-semibold transition border border-stone-200">
-                    <i data-lucide="link" class="w-4 h-4"></i>
-                    <span>Salin Pautan Sijil</span>
-                </button>
-                <div class="flex items-center gap-2.5 ml-auto">
-                    <a id="modalGdDirectBtn" href="#" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pastel-mintDark hover:opacity-90 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-                        <i data-lucide="download" class="w-4 h-4"></i>
-                        <span>Muat Turun / Buka di Google Drive</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Tetapan Admin / Pengurusan Senarai Fail Google Drive -->
-    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border border-stone-200 my-auto">
-            <div class="px-6 py-4 bg-pastel-sand text-slate-800 border-b border-stone-200 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <i data-lucide="shield-alert" class="w-5 h-5 text-pastel-peachDark"></i>
-                    <h3 class="font-bold text-base">Tetapan Admin & Segerak Data Google Drive</h3>
-                </div>
-                <button onclick="toggleAdminModal(false)" class="p-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-600 border border-stone-200">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Skrin Pengesahan Kata Laluan Admin (3077) -->
-            <div id="adminAuthGate" class="p-8 text-center space-y-4">
-                <div class="w-14 h-14 rounded-2xl bg-pastel-peach text-pastel-peachDark flex items-center justify-center mx-auto">
-                    <i data-lucide="key-round" class="w-7 h-7"></i>
-                </div>
-                <div>
-                    <h4 class="font-bold text-lg text-slate-800">Akses Terhad Urusetia</h4>
-                    <p class="text-xs text-slate-500 mt-1">Sila masukkan kata laluan admin untuk membuka tetapan penyegerakan Google Drive.</p>
-                </div>
-                <form onsubmit="verifyAdminPassword(event)" class="max-w-xs mx-auto space-y-3">
-                    <input type="password" id="adminPasswordInput" inputmode="numeric" maxlength="10"
-                           placeholder="Masukkan kata laluan..." 
-                           class="w-full px-4 py-3 rounded-2xl border-2 border-stone-200 bg-pastel-cream focus:border-pastel-mintDark focus:bg-white focus:outline-none text-center text-lg font-bold tracking-widest text-slate-800">
-                    <p id="adminAuthError" class="hidden text-xs font-semibold text-rose-600">Kata laluan tidak sah. Sila cuba lagi.</p>
-                    <button type="submit" class="w-full py-3 rounded-2xl bg-pastel-mintDark hover:opacity-90 text-white text-sm font-semibold transition shadow-sm">
-                        Sahkan Kata Laluan
-                    </button>
-                </form>
-            </div>
-            
-            <div id="adminPanelContent" class="hidden p-6 space-y-5 max-h-[78vh] overflow-y-auto text-sm">
-                <!-- Status Rekod Semasa -->
-                <div class="p-4 rounded-2xl bg-pastel-mint/70 border border-emerald-200/80 text-slate-700 text-xs flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <span class="font-bold text-pastel-mintDark block text-sm" id="syncStatusSummary">Jumlah Rekod Aktif: 10 Peserta</span>
-                        <span class="text-slate-600" id="lastSyncTimeText">Status: Menggunakan data contoh tempatan</span>
-                    </div>
-                    <a href="https://drive.google.com/drive/folders/1aFrvrukt61_tNQrQIutF0Ix29fNWvNgR?usp=sharing" target="_blank" class="px-3 py-1.5 rounded-xl bg-white text-pastel-mintDark font-semibold border border-emerald-200 hover:bg-emerald-50 transition inline-flex items-center gap-1">
-                        <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Buka Folder Induk GD
-                    </a>
-                </div>
-
-                <!-- Pilihan 1: Sambung Google Apps Script URL (Auto-Sync Kesemua Fail & Subfolder GD) -->
-                <div class="p-4 rounded-2xl bg-pastel-cream border border-stone-200 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <label class="font-bold text-slate-800 flex items-center gap-1.5">
-                            <i data-lucide="cloud-download" class="w-4 h-4 text-pastel-mintDark"></i>
-                            1. Auto-Sync Terus Dari Folder Google Drive (Apps Script)
-                        </label>
-                        <button type="button" onclick="toggleGasGuide()" class="text-xs text-pastel-mintDark underline font-semibold">
-                            Lihat Kod Skrip GD
-                        </button>
-                    </div>
-                    <p class="text-xs text-slate-500">Masukkan URL Web App Google Apps Script untuk menarik kesemua nama fail sijil (PDF/Imej) di dalam kedua-dua folder GD secara automatik.</p>
-                    <div class="flex gap-2">
-                        <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" 
-                               class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:border-pastel-mintDark focus:outline-none text-xs">
-                        <button id="syncBtn" onclick="syncFromGAS()" class="px-4 py-2.5 rounded-xl bg-pastel-mintDark hover:opacity-90 text-white text-xs font-semibold transition shrink-0 inline-flex items-center gap-1.5">
-                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                            <span>Sync Sekarang</span>
-                        </button>
-                    </div>
-
-                    <!-- Panduan & Kod Google Apps Script Boleh Salin -->
-                    <div id="gasGuideBox" class="hidden mt-3 p-3.5 rounded-xl bg-slate-800 text-slate-100 text-xs space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-semibold text-emerald-300">Salin kod ini ke script.google.com (Deploy sebagai Web App - Anyone):</span>
-                            <button type="button" onclick="copyGasCode()" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-[11px]">Salin Kod</button>
-                        </div>
-                        <pre id="gasCodeSnippet" class="overflow-x-auto text-[11px] font-mono text-slate-300 leading-relaxed p-2 bg-slate-900/80 rounded-lg">function doGet() {
-  // Masukkan ID Folder 1 & Folder 2 GD di sini (jika berasingan)
-  var folderIds = ["1aFrvrukt61_tNQrQIutF0Ix29fNWvNgR"];
-  var list = [];
-  var seenIds = {};
-  function scan(folder, catHint) {
-    var fName = folder.getName().toUpperCase();
-    var cat = fName.indexOf("TALIBUN") > -1 ? "TALIBUN" : (fName.indexOf("MAJLIS") > -1 ? "MAJLIS" : catHint);
-    var files = folder.getFiles();
-    while (files.hasNext()) {
-      var file = files.next();
-      if (seenIds[file.getId()]) continue;
-      seenIds[file.getId()] = true;
-      var cleanName = file.getName().replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
-      var fileCat = file.getName().toUpperCase().indexOf("TALIBUN") > -1 ? "TALIBUN" : cat;
-      list.push({
-        id: (fileCat === "TALIBUN" ? "PT-" : "PM-") + (list.length + 1),
-        name: cleanName,
-        category: fileCat || "MAJLIS",
-        role: "Penyertaan",
-        gdLink: file.getUrl()
-      });
+      }
     }
-    var subs = folder.getFolders();
-    while (subs.hasNext()) scan(subs.next(), cat);
   }
-  folderIds.forEach(function(id) {
-    if (id) scan(DriveApp.getFolderById(id), "MAJLIS");
-  });
-  return ContentService.createTextOutput(JSON.stringify(list)).setMimeType(ContentService.MimeType.JSON);
-}</pre>
-                    </div>
-                </div>
+}
+</script>
 
-                <!-- Pilihan 2: Muat Naik Fail CSV / Senarai Excel dari Google Drive -->
-                <div class="p-4 rounded-2xl bg-pastel-cream border border-stone-200 space-y-2">
-                    <label class="font-bold text-slate-800 flex items-center gap-1.5">
-                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-pastel-peachDark"></i>
-                        2. Muat Naik Fail CSV / Teks Senarai Nama Peserta
-                    </label>
-                    <p class="text-xs text-slate-500">Pilih fail <code>.csv</code> atau <code>.txt</code> yang dieksport daripada Google Sheets / Excel anda untuk mengimport ratusan nama serentak.</p>
-                    <input type="file" id="csvFileInput" accept=".csv,.txt" onchange="handleCsvUpload(event)"
-                           class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-pastel-peach file:text-pastel-peachDark hover:file:bg-orange-100 cursor-pointer">
-                </div>
+<style>
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #FDFBF7;
+}
 
-                <!-- Pilihan 3: Tambah / Import Pukal Senarai Peserta secara Tampal -->
-                <div>
-                    <label class="block font-bold text-slate-700 mb-1">3. Tampal Senarai Nama Peserta (Format: Nama Peserta | Kategori | Pautan Fail GD)</label>
-                    <p class="text-xs text-slate-500 mb-2">Gunakan kategori <code>MAJLIS</code> atau <code>TALIBUN</code> (jika dikosongkan, sistem akan tetapkan secara automatik). Satu baris untuk setiap peserta.</p>
-                    <textarea id="bulkImportText" rows="4" 
-                              placeholder="Contoh:&#10;Nurul Aisyah binti Zulkifli | MAJLIS | https://drive.google.com/file/d/123456789/view&#10;Muhammad Hafiz bin Roslan | TALIBUN | https://drive.google.com/file/d/987654321/view"
-                              class="w-full p-3 rounded-2xl border border-stone-300 bg-pastel-cream focus:border-pastel-mintDark focus:bg-white focus:outline-none text-xs font-mono"></textarea>
-                    <div class="mt-2.5 flex justify-between items-center">
-                        <button onclick="resetSampleData()" class="text-xs text-slate-500 hover:text-slate-800 underline">
-                            Pulihkan Data Contoh
-                        </button>
-                        <button onclick="importBulkRecords()" class="px-4 py-2 rounded-xl bg-pastel-mintDark hover:opacity-90 text-white text-xs font-semibold transition">
-                            Simpan & Kemaskini Semua Nama
-                        </button>
-                    </div>
-                </div>
-            </div>
+.hero-background {
+  background:
+    radial-gradient(#cbd5e155 1px, transparent 1px),
+    linear-gradient(135deg, #E3F2ED, #FDFBF7, #FCECE3);
+  background-size: 24px 24px, cover;
+}
+
+.cat-btn {
+  transition: all .2s ease;
+}
+
+.cat-btn.active[data-cat="ALL"] {
+  background: #E3F2ED;
+  border-color: #3A7D6C;
+}
+
+.cat-btn.active[data-cat="MAJLIS"] {
+  background: #FCECE3;
+  border-color: #C86D51;
+}
+
+.cat-btn.active[data-cat="TALIBUN"] {
+  background: #EFEBF9;
+  border-color: #6B5B95;
+}
+
+.loader {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #D1D5DB;
+  border-top-color: #3A7D6C;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+
+</head>
+
+<body class="text-slate-700 min-h-screen flex flex-col">
+
+<!-- HEADER -->
+
+<header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-3">
+
+    <div class="flex items-center gap-3">
+
+      <img
+        src="perruas.webp"
+        onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1V5N3_DfgrcBII_BWzo4c8lh8bOEC4Y5i&sz=w400';"
+        alt="Logo Rasmi PERRUAS"
+        class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-contain border border-stone-200 bg-white"
+      >
+
+      <div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+
+          <h1 class="font-serif font-bold text-xl text-slate-800">
+            Portal e-Sijil
+          </h1>
+
+          <span class="text-[10px] bg-pastel-sand border border-amber-200 px-2 py-0.5 rounded-full font-bold text-amber-900">
+            PERRUAS
+          </span>
+
         </div>
+
+        <p class="text-xs sm:text-sm text-pastel-mintDark">
+          Antologi Puisi Antarabangsa
+        </p>
+
+      </div>
     </div>
 
-    <!-- Notifikasi Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i>
-        <span id="toastMsg">Pautan disalin!</span>
+    <div class="flex items-center gap-2">
+
+      <a
+        href="https://drive.google.com/drive/folders/1aFrvrukt61_tNQrQIutF0Ix29fNWvNgR"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden sm:flex items-center gap-2 bg-pastel-mint text-pastel-mintDark rounded-xl px-4 py-2 text-xs font-semibold border border-emerald-200"
+      >
+        <i data-lucide="folder-open" class="w-4 h-4"></i>
+        Folder Induk GD
+      </a>
+
+      <button
+        onclick="loadCertificates()"
+        class="flex items-center gap-2 bg-pastel-sand rounded-xl px-4 py-2 text-xs font-semibold border border-stone-200"
+        title="Kemas kini rekod sijil"
+      >
+        <i data-lucide="refresh-cw" class="w-4 h-4 text-pastel-peachDark"></i>
+        <span class="hidden sm:inline">Kemas Kini</span>
+      </button>
+
+    </div>
+  </div>
+</header>
+
+<!-- BAHAGIAN UTAMA -->
+
+<main class="flex-grow">
+
+<section class="hero-background pt-10 pb-20 px-4">
+
+<div class="max-w-3xl mx-auto text-center">
+
+  <span class="inline-flex items-center gap-2 rounded-full bg-white border border-stone-200 px-4 py-1 text-xs font-semibold text-pastel-mintDark shadow-sm mb-5">
+
+    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+
+    Antologi Puisi Antarabangsa • PERRUAS
+
+  </span>
+
+  <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 leading-tight mb-4">
+
+    Carian Sijil Penyertaan & Penghargaan
+
+  </h2>
+
+  <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed mb-8">
+
+    Taipkan nama anda (tidak semestinya nama penuh)
+    untuk memaparkan serta memuat turun sijil terus
+    daripada Google Drive.
+
+  </p>
+
+  <!-- KAD CARIAN -->
+
+  <div class="bg-white/95 rounded-3xl p-5 sm:p-7 shadow-xl shadow-stone-200/70 border border-stone-200 text-left">
+
+    <label class="block text-xs font-bold uppercase tracking-wide text-slate-500 mb-3">
+
+      1. Pilih Kategori Pantun (Pilihan)
+
+    </label>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+
+      <button
+        type="button"
+        data-cat="ALL"
+        onclick="selectCategory('ALL')"
+        aria-pressed="true"
+        class="cat-btn active flex items-center justify-center gap-2 rounded-2xl border-2 border-stone-200 py-3 text-sm font-semibold"
+      >
+        <i data-lucide="layers" class="w-4 h-4 text-pastel-mintDark"></i>
+        Semua Kategori
+      </button>
+
+      <button
+        type="button"
+        data-cat="MAJLIS"
+        onclick="selectCategory('MAJLIS')"
+        aria-pressed="false"
+        class="cat-btn flex items-center justify-center gap-2 rounded-2xl border-2 border-stone-200 py-3 text-sm font-semibold hover:bg-pastel-peach"
+      >
+        <i data-lucide="mic" class="w-4 h-4 text-pastel-peachDark"></i>
+        Pantun Majelis
+      </button>
+
+      <button
+        type="button"
+        data-cat="TALIBUN"
+        onclick="selectCategory('TALIBUN')"
+        aria-pressed="false"
+        class="cat-btn flex items-center justify-center gap-2 rounded-2xl border-2 border-stone-200 py-3 text-sm font-semibold hover:bg-pastel-lavender"
+      >
+        <i data-lucide="scroll-text" class="w-4 h-4 text-pastel-lavenderDark"></i>
+        Pantun Talibun
+      </button>
+
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-stone-200/80 py-6 px-4 text-center text-xs text-slate-500">
-        <p>Sistem Carian & Pengambilan e-Sijil Digital &bull; <strong>Antologi Puisi Antarabangsa (PERRUAS)</strong></p>
-    </footer>
+    <!-- INPUT NAMA -->
 
-    <!-- Logik Aplikasi JavaScript -->
-    <script>
-        const MASTER_GD_FOLDER = "https://drive.google.com/drive/folders/1aFrvrukt61_tNQrQIutF0Ix29fNWvNgR?usp=sharing";
+    <label for="searchInput" class="block text-xs font-bold uppercase text-slate-500 mb-2">
 
-        const DEFAULT_CERTIFICATES = [
-            { id: "PM-001", name: "Nurul Aisyah binti Zulkifli", category: "MAJLIS", role: "Penyertaan", gdLink: MASTER_GD_FOLDER, fileId: "" },
-            { id: "PM-002", name: "Ahmad Daniel bin Mohd Razak", category: "MAJLIS", role: "Penyertaan", gdLink: MASTER_GD_FOLDER, fileId: "" },
-            { id: "PM-003", name: "Siti Khadijah binti Ismail", category: "MAJLIS", role: "Penghargaan Khas", gdLink: MASTER_GD_FOLDER, fileId: "" },
-            { id: "PM-004", name: "Tan Wei Ming", category: "MAJLIS", role: "Penyertaan", gdLink: MASTER_GD_FOLDER, fileId: "" },
-            { id: "PM-005", name: "Farah Nabila binti Hassan", category: "MAJLIS", role: "Penyertaan", gdLink: MASTER_GD_FOLDER, fileId: "" },
-            { id: "PT-001", name: "Muhammad Hafiz bin Roslan", category: "TALIBUN", role: "Penghargaan Khas", gdLink: MASTER_GD_FOLDER, fileId: "" },
-            { id: "PT-002", name: "Aisyah Humaira binti Kamaruddin", category: "TALIBUN", role: "Penyertaan", gdLink: MASTER_GD_FOLDER, fileId: "" },
-            { id: "PT-003", name: "Priya Darshini a/p Subramaniam", category: "TALIBUN", role: "Penyertaan", gdLink: MASTER_GD_FOLDER, fileId: "" },
-            { id: "PT-004", name: "Mohd Zulkifli bin Abdullah", category: "TALIBUN", role: "Penyertaan", gdLink: MASTER_GD_FOLDER, fileId: "" },
-            { id: "PT-005", name: "Nur Izzati binti Rahman", category: "TALIBUN", role: "Penyertaan", gdLink: MASTER_GD_FOLDER, fileId: "" }
-        ];
+      2. Taip Nama Peserta (Sebahagian atau Penuh)
 
-        let certificates = [];
-        let selectedCategory = 'ALL';
-        let currentActiveCert = null;
-        let forceShowAll = false;
-        let isAdminAuthenticated = false;
-        const ADMIN_PASSCODE = "3077";
+    </label>
 
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            loadCertificatesFromStorage();
-            
-            // Pulihkan URL GAS tersimpan & cuba auto-sync jika ada
-            const savedGasUrl = localStorage.getItem('esijil_gas_url');
-            if (savedGasUrl) {
-                document.getElementById('gasUrlInput').value = savedGasUrl;
-                syncFromGAS(true);
-            }
-            updateSyncStatusUI();
-        });
+    <div class="relative">
 
-        function loadCertificatesFromStorage() {
-            try {
-                const saved = localStorage.getItem('esijil_pantun_records');
-                certificates = saved ? JSON.parse(saved) : [...DEFAULT_CERTIFICATES];
-            } catch (e) {
-                certificates = [...DEFAULT_CERTIFICATES];
-            }
-            updateSyncStatusUI();
+      <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+
+      <input
+        id="searchInput"
+        type="text"
+        autocomplete="off"
+        oninput="handleSearch()"
+        placeholder="Contoh: Ahmad, Siti, Aisyah, Zulkifli..."
+        class="w-full bg-pastel-cream rounded-2xl border-2 border-stone-200 pl-12 pr-12 py-4 text-base sm:text-lg focus:outline-none focus:border-pastel-mintDark focus:bg-white transition"
+      >
+
+      <button
+        onclick="clearSearch()"
+        id="clearBtn"
+        class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
+        aria-label="Padam carian"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+    </div>
+
+    <!-- STATUS REKOD -->
+
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+
+      <div
+        id="statusIndicator"
+        aria-live="polite"
+        class="flex items-center gap-2 text-slate-500"
+      >
+
+        <div class="loader"></div>
+
+        Memuatkan rekod sijil...
+
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+
+        <button
+          onclick="showAllNames()"
+          class="bg-slate-800 text-white rounded-lg px-3 py-1.5 font-semibold flex items-center gap-1 hover:bg-slate-700"
+        >
+
+          <i data-lucide="list" class="w-3.5 h-3.5"></i>
+
+          Papar Semua Nama
+
+        </button>
+
+        <span class="text-slate-500">Atau cuba:</span>
+
+        <button
+          onclick="quickFill('Aisyah')"
+          class="bg-pastel-mint text-pastel-mintDark rounded-lg px-3 py-1 font-medium"
+        >
+          Aisyah
+        </button>
+
+        <button
+          onclick="quickFill('Hafiz')"
+          class="bg-pastel-peach text-pastel-peachDark rounded-lg px-3 py-1 font-medium"
+        >
+          Hafiz
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- HASIL CARIAN -->
+
+<section class="max-w-5xl mx-auto px-4 -mt-8 pb-16 relative">
+
+  <div id="initialState" class="bg-white rounded-3xl border border-stone-200 shadow-sm p-8 sm:p-12 text-center">
+
+    <div class="w-16 h-16 rounded-2xl bg-pastel-mint text-pastel-mintDark mx-auto flex items-center justify-center mb-4">
+
+      <i data-lucide="file-search" class="w-8 h-8"></i>
+
+    </div>
+
+    <h3 class="font-bold text-lg mb-2 text-slate-800">
+
+      Masukkan Nama Anda
+
+    </h3>
+
+    <p class="text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
+
+      Sistem akan mencari sijil Pantun Majelis dan
+      Pantun Talibun secara automatik daripada
+      kedua-dua folder Google Drive.
+
+      Anda tidak perlu memilih kategori pantun
+      sebelum membuat carian.
+
+    </p>
+
+  </div>
+
+  <!-- JUMLAH HASIL -->
+
+  <div id="resultsHeader" class="hidden bg-white rounded-2xl border border-stone-200 px-5 py-4 mb-4 flex flex-wrap justify-between items-center gap-2">
+
+    <p id="resultsCountText" aria-live="polite" class="text-sm font-semibold"></p>
+
+    <span class="text-xs text-pastel-mintDark flex items-center gap-2">
+
+      <i data-lucide="shield-check" class="w-4 h-4"></i>
+
+      Sijil Digital PERRUAS
+
+    </span>
+
+  </div>
+
+  <!-- SENARAI SIJIL -->
+
+  <div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+  <!-- TIADA HASIL -->
+
+  <div id="emptyState" class="hidden bg-white rounded-3xl border border-stone-200 p-10 text-center">
+
+    <div class="w-16 h-16 rounded-2xl bg-pastel-peach text-pastel-peachDark flex items-center justify-center mx-auto mb-4">
+
+      <i data-lucide="user-x" class="w-8 h-8"></i>
+
+    </div>
+
+    <h3 class="font-bold text-lg mb-2">
+      Tiada Sijil Dijumpai
+    </h3>
+
+    <p class="text-sm text-slate-500">
+
+      Cuba gunakan sebahagian nama yang lebih
+      ringkas atau pilih Semua Kategori.
+
+    </p>
+
+    <button
+      onclick="selectCategory('ALL')"
+      class="mt-5 bg-pastel-mintDark text-white rounded-xl px-5 py-3 text-sm font-semibold"
+    >
+      Cari Dalam Semua Kategori
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- MODAL PRATONTON SIJIL -->
+
+<div
+  id="previewModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalCertName"
+  class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-3 sm:p-6"
+>
+
+  <div class="bg-white rounded-3xl w-full max-w-5xl shadow-2xl overflow-hidden">
+
+    <div class="bg-gradient-to-r from-pastel-mint via-pastel-cream to-pastel-peach px-5 py-4 flex justify-between items-center gap-3 border-b border-stone-200">
+
+      <div>
+
+        <h3 id="modalCertName" class="font-bold text-slate-800"></h3>
+
+        <p id="modalCertCategory" class="text-xs text-slate-500 mt-1"></p>
+
+      </div>
+
+      <button
+        onclick="closePreview()"
+        class="bg-white rounded-xl p-2"
+        aria-label="Tutup pratonton"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+    </div>
+
+    <iframe
+      id="previewFrame"
+      title="Pratonton sijil peserta"
+      class="w-full h-[60vh] bg-stone-100"
+      allow="autoplay"
+    ></iframe>
+
+    <div class="p-4 border-t border-stone-200 flex flex-wrap justify-end gap-3">
+
+      <a
+        id="openDriveBtn"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-pastel-sand text-slate-700 rounded-xl px-4 py-3 text-sm font-semibold flex items-center gap-2"
+      >
+        <i data-lucide="external-link" class="w-4 h-4"></i>
+
+        Buka Google Drive
+
+      </a>
+
+      <a
+        id="downloadBtn"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-pastel-mintDark text-white rounded-xl px-4 py-3 text-sm font-semibold flex items-center gap-2"
+      >
+        <i data-lucide="download" class="w-4 h-4"></i>
+
+        Muat Turun Sijil
+
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer class="bg-white border-t border-stone-200 py-7 text-center px-4">
+
+  <img
+    src="perruas.webp"
+    onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1V5N3_DfgrcBII_BWzo4c8lh8bOEC4Y5i&sz=w400';"
+    alt="Logo PERRUAS"
+    class="w-12 h-12 rounded-full mx-auto mb-3"
+  >
+
+  <p class="font-serif font-bold text-slate-700">
+    PERRUAS
+  </p>
+
+  <p class="text-xs text-pastel-mintDark mt-1">
+    Memberi Ruang Maju Bersama
+  </p>
+
+  <p class="text-xs text-slate-400 mt-3">
+    Portal e-Sijil Antologi Puisi Antarabangsa
+  </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// ================================================
+// URL GOOGLE APPS SCRIPT RASMI PERRUAS
+// ================================================
+
+const API_URL = "https://script.google.com/macros/s/AKfycbyXXBrpuR16UTZYHST6D_0mvg2xNvwDdu23nX_DYCXznhiH3IazeHmXtgzUJQ7lF4kO/exec";
+
+// ================================================
+
+let certificates = [];
+let selectedCategory = "ALL";
+let forceShowAll = false;
+let loading = false;
+let dataReady = false;
+let lastPreviewTrigger = null;
+
+function refreshIcons() {
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  refreshIcons();
+  loadCertificates();
+});
+
+// ================================================
+// MEMUATKAN DATA GOOGLE DRIVE
+// ================================================
+
+async function loadCertificates() {
+
+  if (loading) return;
+
+  const status = document.getElementById("statusIndicator");
+
+  loading = true;
+
+  status.classList.remove("text-rose-600");
+
+  status.innerHTML =
+    '<div class="loader"></div> Memuatkan rekod sijil...';
+
+  try {
+
+    const response = await fetch(API_URL, {
+      cache: "no-store",
+      redirect: "follow"
+    });
+
+    if (!response.ok) {
+      throw new Error("Ralat sambungan");
+    }
+
+    const data = await response.json();
+
+    const rawList = Array.isArray(data)
+      ? data
+      : data.records || data.data;
+
+    if (!Array.isArray(rawList)) {
+      throw new Error(data.message || "Format data tidak sah");
+    }
+
+    certificates = rawList.map(function(item) {
+
+      const link = String(
+        item.gdLink || item.url || item.link || ""
+      );
+
+      let fileId = String(item.fileId || "");
+
+      if (!fileId) {
+
+        const match = link.match(
+          /\/file\/d\/([a-zA-Z0-9_-]+)/
+        ) || link.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+        if (match) {
+          fileId = match[1];
         }
 
-        function updateSyncStatusUI() {
-            const summaryEl = document.getElementById('syncStatusSummary');
-            const timeEl = document.getElementById('lastSyncTimeText');
-            const indicatorEl = document.getElementById('statusIndicator');
-            const initialCountEl = document.getElementById('initialTotalCount');
-            const lastSync = localStorage.getItem('esijil_last_sync');
+      }
 
-            const majlisCount = certificates.filter(c => c.category === 'MAJLIS').length;
-            const talibunCount = certificates.filter(c => c.category === 'TALIBUN').length;
+      if (!/^[a-zA-Z0-9_-]+$/.test(fileId)) {
+        return null;
+      }
 
-            if (summaryEl) {
-                summaryEl.textContent = `Jumlah Rekod Aktif: ${certificates.length} Peserta (${majlisCount} Majlis, ${talibunCount} Talibun)`;
-            }
-            if (initialCountEl) {
-                initialCountEl.textContent = certificates.length;
-            }
-            if (timeEl && lastSync) {
-                timeEl.textContent = `Terakhir disegerakkan: ${lastSync}`;
-            }
-            if (indicatorEl) {
-                const sourceNote = localStorage.getItem('esijil_pantun_records') ? 'Data tersimpan' : 'Data contoh (Belum Sync GD)';
-                indicatorEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> ${certificates.length} rekod sijil (${sourceNote})`;
-            }
-        }
+      const category =
+        String(item.category || item.kategori || "")
+          .toUpperCase()
+          .includes("TALIBUN")
+        ? "TALIBUN"
+        : "MAJLIS";
 
-        function showAllNames() {
-            forceShowAll = true;
-            selectedCategory = 'ALL';
-            document.getElementById('searchInput').value = '';
-            selectCategory('ALL');
-        }
+      return {
 
-        function selectCategory(cat) {
-            selectedCategory = cat;
-            if (cat !== 'ALL') {
-                forceShowAll = false;
-            }
-            
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.classList.remove(
-                    'border-pastel-mintDark', 'bg-pastel-mint/70',
-                    'border-pastel-peachDark', 'bg-pastel-peach/70',
-                    'border-pastel-lavenderDark', 'bg-pastel-lavender/70',
-                    'border-stone-200/80', 'bg-pastel-cream/50'
-                );
+        id: String(item.id || fileId),
 
-                if (btn.dataset.cat === cat) {
-                    if (cat === 'ALL') {
-                        btn.classList.add('border-pastel-mintDark', 'bg-pastel-mint/70');
-                    } else if (cat === 'MAJLIS') {
-                        btn.classList.add('border-pastel-peachDark', 'bg-pastel-peach/70');
-                    } else {
-                        btn.classList.add('border-pastel-lavenderDark', 'bg-pastel-lavender/70');
-                    }
-                } else {
-                    btn.classList.add('border-stone-200/80', 'bg-pastel-cream/50');
-                }
-            });
+        name: String(
+          item.name || item.nama || ""
+        ).trim(),
 
-            handleSearch();
-        }
+        category: category,
 
-        function quickFill(keyword) {
-            forceShowAll = false;
-            const input = document.getElementById('searchInput');
-            input.value = keyword;
-            input.focus();
-            handleSearch();
-        }
+        fileId: fileId,
 
-        function clearSearch() {
-            forceShowAll = false;
-            const input = document.getElementById('searchInput');
-            input.value = '';
-            input.focus();
-            handleSearch();
-        }
+        gdLink:
+          "https://drive.google.com/file/d/" +
+          fileId + "/view",
 
-        function normalizeText(str) {
-            return (str || '')
-                .toString()
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[^a-z0-9\s]/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-        }
+        previewLink:
+          "https://drive.google.com/file/d/" +
+          fileId + "/preview",
 
-        function handleSearch() {
-            const input = document.getElementById('searchInput');
-            const rawQuery = input.value.trim();
-            const clearBtn = document.getElementById('clearBtn');
-            
-            if (rawQuery.length > 0) {
-                forceShowAll = false;
-                clearBtn.classList.remove('hidden');
-            } else {
-                clearBtn.classList.add('hidden');
-            }
+        downloadLink:
+          "https://drive.google.com/uc?export=download&id=" +
+          fileId
 
-            const initialState = document.getElementById('initialState');
-            const resultsHeader = document.getElementById('resultsHeader');
-            const resultsGrid = document.getElementById('resultsGrid');
-            const emptyState = document.getElementById('emptyState');
+      };
 
-            if (rawQuery === '' && selectedCategory === 'ALL' && !forceShowAll) {
-                initialState.classList.remove('hidden');
-                resultsHeader.classList.add('hidden');
-                resultsGrid.innerHTML = '';
-                emptyState.classList.add('hidden');
-                return;
-            }
+    }).filter(function(item) {
 
-            initialState.classList.add('hidden');
+      return item && item.name;
 
-            const queryTokens = normalizeText(rawQuery).split(' ').filter(Boolean);
+    });
 
-            const filtered = certificates.filter(cert => {
-                const matchCategory = (selectedCategory === 'ALL') || (cert.category === selectedCategory);
-                if (!matchCategory) return false;
-                if (queryTokens.length === 0) return true;
+    certificates.sort(function(a, b) {
 
-                const certNameNormalized = normalizeText(cert.name);
-                return queryTokens.every(token => certNameNormalized.includes(token));
-            });
+      return a.name.localeCompare(b.name);
 
-            renderResults(filtered, rawQuery);
-        }
+    });
 
-        function highlightMatch(fullName, query) {
-            if (!query) return fullName;
-            const tokens = query.split(/\s+/).filter(Boolean).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-            if (tokens.length === 0) return fullName;
-            const regex = new RegExp(`(${tokens.join('|')})`, 'gi');
-            return fullName.replace(regex, '<mark class="bg-amber-200/80 text-slate-900 px-1 rounded font-bold">$1</mark>');
-        }
+    dataReady = true;
 
-        function renderResults(list, query) {
-            const resultsHeader = document.getElementById('resultsHeader');
-            const resultsCountText = document.getElementById('resultsCountText');
-            const resultsGrid = document.getElementById('resultsGrid');
-            const emptyState = document.getElementById('emptyState');
+    status.innerHTML =
+      '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>';
 
-            if (list.length === 0) {
-                resultsHeader.classList.add('hidden');
-                resultsGrid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                document.getElementById('searchedQueryDisplay').textContent = query || (selectedCategory === 'MAJLIS' ? 'Pantun Majlis' : 'Pantun Talibun');
-                return;
-            }
+    status.appendChild(
 
-            emptyState.classList.add('hidden');
-            resultsHeader.classList.remove('hidden');
-            resultsCountText.innerHTML = `Dijumpai <strong class="text-pastel-mintDark">${list.length}</strong> rekod sijil yang sepadan`;
+      document.createTextNode(
 
-            resultsGrid.innerHTML = list.map(cert => {
-                const isMajlis = cert.category === 'MAJLIS';
-                const catLabel = isMajlis ? 'Pantun Majlis' : 'Pantun Talibun';
-                const badgeClass = isMajlis 
-                    ? 'bg-pastel-peach text-pastel-peachDark border-orange-200/80' 
-                    : 'bg-pastel-lavender text-pastel-lavenderDark border-purple-200/80';
-                const highlightedName = highlightMatch(cert.name, query);
+        certificates.length + " rekod sijil tersedia"
 
-                return `
-                    <div class="bg-white rounded-3xl p-5 shadow-sm hover:shadow-md border border-stone-200/90 transition flex flex-col justify-between gap-4 group">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-2.5">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold border ${badgeClass}">
-                                    <i data-lucide="${isMajlis ? 'mic-2' : 'scroll-text'}" class="w-3.5 h-3.5"></i>
-                                    ${catLabel}
-                                </span>
-                                <span class="text-xs font-mono text-slate-400">${cert.id}</span>
-                            </div>
-                            <h4 class="text-base sm:text-lg font-bold text-slate-800 group-hover:text-pastel-mintDark transition leading-snug">
-                                ${highlightedName}
-                            </h4>
-                            <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
-                                <i data-lucide="award" class="w-3.5 h-3.5 text-amber-500"></i>
-                                Kategori Sijil: <span class="font-medium text-slate-700">${cert.role || 'Penyertaan'}</span>
-                            </p>
-                        </div>
+      )
 
-                        <div class="pt-3 border-t border-stone-100 flex items-center gap-2">
-                            <button onclick="openPreviewModal('${cert.id}')" 
-                                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-pastel-mintDark hover:opacity-90 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-                                <i data-lucide="eye" class="w-4 h-4"></i>
-                                <span>Lihat & Ambil Sijil</span>
-                            </button>
-                            <a href="${cert.gdLink}" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center justify-center p-2.5 rounded-xl bg-pastel-sand hover:bg-amber-100/80 text-slate-700 transition border border-stone-200"
-                               title="Buka Terus di Google Drive">
-                                <i data-lucide="external-link" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+    );
 
-            lucide.createIcons();
-        }
+    handleSearch();
 
-        function openPreviewModal(certId) {
-            const cert = certificates.find(c => c.id === certId);
-            if (!cert) return;
-            currentActiveCert = cert;
+  } catch (error) {
 
-            const isMajlis = cert.category === 'MAJLIS';
-            const catFullTitle = isMajlis ? 'Pantun Majlis' : 'Pantun Talibun';
+    console.error(error);
 
-            document.getElementById('modalCertName').textContent = cert.name;
-            document.getElementById('modalCertCategory').textContent = `Antologi Puisi Antarabangsa • ${catFullTitle}`;
-            document.getElementById('previewFullName').textContent = cert.name;
-            document.getElementById('previewCategoryBadge').textContent = catFullTitle;
-            document.getElementById('previewSerialNo').textContent = cert.id;
-            document.getElementById('modalGdDirectBtn').href = cert.gdLink;
+    status.textContent = dataReady
+      ? "Gagal mengemas kini. Data terakhir dipaparkan."
+      : "Gagal memuatkan sijil. Klik Kemas Kini untuk cuba semula.";
 
-            const fileIdMatch = cert.gdLink.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-            const canvasContainer = document.getElementById('certCanvasContainer');
-            const iframeWrapper = document.getElementById('gdIframeWrapper');
-            const iframe = document.getElementById('gdPreviewIframe');
+    status.classList.add("text-rose-600");
 
-            if (fileIdMatch && fileIdMatch[1]) {
-                iframe.src = `https://drive.google.com/file/d/${fileIdMatch[1]}/preview`;
-                canvasContainer.classList.add('hidden');
-                iframeWrapper.classList.remove('hidden');
-            } else {
-                iframe.src = '';
-                iframeWrapper.classList.add('hidden');
-                canvasContainer.classList.remove('hidden');
-            }
+  } finally {
 
-            document.getElementById('previewModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
+    loading = false;
 
-        function closePreviewModal() {
-            document.getElementById('previewModal').classList.add('hidden');
-            document.getElementById('gdPreviewIframe').src = '';
-            document.body.style.overflow = '';
-        }
+  }
 
-        function copyShareLink() {
-            if (!currentActiveCert) return;
-            const tempInput = document.createElement('input');
-            tempInput.value = currentActiveCert.gdLink;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast('Pautan Google Drive berjaya disalin!');
-        }
+}
 
-        function toggleAdminModal(show) {
-            const modal = document.getElementById('adminModal');
-            const authGate = document.getElementById('adminAuthGate');
-            const panelContent = document.getElementById('adminPanelContent');
-            const passInput = document.getElementById('adminPasswordInput');
-            const authError = document.getElementById('adminAuthError');
+// ================================================
+// PILIH KATEGORI
+// ================================================
 
-            if (show) {
-                modal.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
+function selectCategory(category) {
 
-                if (isAdminAuthenticated) {
-                    authGate.classList.add('hidden');
-                    panelContent.classList.remove('hidden');
-                    updateSyncStatusUI();
-                } else {
-                    authGate.classList.remove('hidden');
-                    panelContent.classList.add('hidden');
-                    authError.classList.add('hidden');
-                    passInput.value = '';
-                    setTimeout(() => passInput.focus(), 100);
-                }
-            } else {
-                modal.classList.add('hidden');
-                document.body.style.overflow = '';
-            }
-        }
+  selectedCategory = category;
 
-        function verifyAdminPassword(event) {
-            event.preventDefault();
-            const passInput = document.getElementById('adminPasswordInput');
-            const authError = document.getElementById('adminAuthError');
+  forceShowAll = false;
 
-            if (passInput.value.trim() === ADMIN_PASSCODE) {
-                isAdminAuthenticated = true;
-                authError.classList.add('hidden');
-                document.getElementById('adminAuthGate').classList.add('hidden');
-                document.getElementById('adminPanelContent').classList.remove('hidden');
-                updateSyncStatusUI();
-                showToast('Akses admin berjaya disahkan.');
-            } else {
-                authError.classList.remove('hidden');
-                passInput.value = '';
-                passInput.focus();
-            }
-        }
+  document.querySelectorAll(".cat-btn").forEach(function(btn) {
 
-        function toggleGasGuide() {
-            document.getElementById('gasGuideBox').classList.toggle('hidden');
-        }
+    const active = btn.dataset.cat === category;
 
-        function copyGasCode() {
-            const code = document.getElementById('gasCodeSnippet').textContent;
-            const temp = document.createElement('textarea');
-            temp.value = code;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast('Kod Google Apps Script berjaya disalin!');
-        }
+    btn.classList.toggle("active", active);
 
-        function handleCsvUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const content = e.target.result;
-                parseAndSaveLines(content);
-                event.target.value = '';
-            };
-            reader.readAsText(file);
-        }
+    btn.setAttribute("aria-pressed", String(active));
 
-        function parseAndSaveLines(rawText) {
-            const lines = rawText.split(/\r?\n/);
-            const newRecords = [];
+  });
 
-            lines.forEach((line, index) => {
-                const trimmed = line.trim();
-                if (!trimmed) return;
-                // Langkau baris tajuk CSV jika ada
-                if (index === 0 && /^nama/i.test(trimmed)) return;
+  handleSearch();
 
-                // Sokong pemisah '|' atau ','
-                const delimiter = trimmed.includes('|') ? '|' : ',';
-                const parts = trimmed.split(delimiter).map(p => p.replace(/^"|"$/g, '').trim());
-                
-                if (parts.length >= 1 && parts[0]) {
-                    const name = parts[0];
-                    const catRaw = (parts[1] || '').toUpperCase();
-                    const category = catRaw.includes('TALIBUN') ? 'TALIBUN' : 'MAJLIS';
-                    const gdLink = (parts[2] && parts[2].startsWith('http')) ? parts[2] : MASTER_GD_FOLDER;
-                    const role = parts[3] || 'Penyertaan';
-                    
-                    newRecords.push({
-                        id: `${category === 'MAJLIS' ? 'PM' : 'PT'}-${String(newRecords.length + 1).padStart(3, '0')}`,
-                        name,
-                        category,
-                        role,
-                        gdLink
-                    });
-                }
-            });
+}
 
-            if (newRecords.length > 0) {
-                certificates = newRecords;
-                const nowStr = new Date().toLocaleString('ms-MY');
-                localStorage.setItem('esijil_pantun_records', JSON.stringify(certificates));
-                localStorage.setItem('esijil_last_sync', nowStr);
-                updateSyncStatusUI();
-                toggleAdminModal(false);
-                handleSearch();
-                showToast(`Berjaya mengemaskini ${newRecords.length} rekod nama!`);
-            } else {
-                showToast('Tiada nama sah ditemui dalam senarai.');
-            }
-        }
+// ================================================
+// NORMALISASI NAMA
+// ================================================
 
-        function importBulkRecords() {
-            const rawText = document.getElementById('bulkImportText').value.trim();
-            if (!rawText) {
-                showToast('Sila masukkan sekurang-kurangnya satu baris rekod.');
-                return;
-            }
-            parseAndSaveLines(rawText);
-        }
+function normalizeText(text) {
 
-        async function syncFromGAS(isSilent = false) {
-            const urlInput = document.getElementById('gasUrlInput');
-            const url = urlInput ? urlInput.value.trim() : '';
-            if (!url) {
-                if (!isSilent) showToast('Sila masukkan URL Google Apps Script atau muat naik fail CSV.');
-                return;
-            }
+  return String(text || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
-            const syncBtn = document.getElementById('syncBtn');
-            if (syncBtn) syncBtn.disabled = true;
+}
 
-            try {
-                if (!isSilent) showToast('Sedang menyegerak semua nama dari Google Drive...');
-                const response = await fetch(url);
-                const data = await response.json();
-                
-                // Sokong format array terus atau objek { records: [...] }
-                const rawList = Array.isArray(data) ? data : (data.records || data.data || []);
-                
-                if (Array.isArray(rawList) && rawList.length > 0) {
-                    certificates = rawList.map((item, idx) => {
-                        const catRaw = (item.category || item.kategori || '').toString().toUpperCase();
-                        const category = catRaw.includes('TALIBUN') ? 'TALIBUN' : 'MAJLIS';
-                        return {
-                            id: item.id || `${category === 'MAJLIS' ? 'PM' : 'PT'}-${String(idx + 1).padStart(3, '0')}`,
-                            name: (item.name || item.nama || 'Peserta').toString().trim(),
-                            category,
-                            role: item.role || item.peranan || 'Penyertaan',
-                            gdLink: item.gdLink || item.url || item.link || MASTER_GD_FOLDER
-                        };
-                    });
+// ================================================
+// CARIAN AUTOMATIK
+// ================================================
 
-                    const nowStr = new Date().toLocaleString('ms-MY');
-                    localStorage.setItem('esijil_gas_url', url);
-                    localStorage.setItem('esijil_pantun_records', JSON.stringify(certificates));
-                    localStorage.setItem('esijil_last_sync', nowStr);
-                    
-                    updateSyncStatusUI();
-                    if (!isSilent) toggleAdminModal(false);
-                    handleSearch();
-                    showToast(`Segerak berjaya! ${certificates.length} nama dimuat turun dari GD.`);
-                } else {
-                    if (!isSilent) showToast('Tiada rekod nama dikembalikan dari folder GD.');
-                }
-            } catch (err) {
-                if (!isSilent) showToast('Gagal menyambung ke Google Apps Script. Sila semak pautan/kebenaran akses.');
-            } finally {
-                if (syncBtn) syncBtn.disabled = false;
-            }
-        }
+function handleSearch() {
 
-        function resetSampleData() {
-            localStorage.removeItem('esijil_pantun_records');
-            localStorage.removeItem('esijil_last_sync');
-            certificates = [...DEFAULT_CERTIFICATES];
-            document.getElementById('bulkImportText').value = '';
-            updateSyncStatusUI();
-            toggleAdminModal(false);
-            handleSearch();
-            showToast('Data contoh asal telah dipulihkan.');
-        }
+  const query =
+    document.getElementById("searchInput").value.trim();
 
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMsg').textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-    </script>
+  document.getElementById("clearBtn")
+    .classList.toggle("hidden", !query);
+
+  if (query) {
+
+    forceShowAll = false;
+
+  }
+
+  if (!dataReady) return;
+
+  const initial = document.getElementById("initialState");
+  const header = document.getElementById("resultsHeader");
+  const grid = document.getElementById("resultsGrid");
+  const empty = document.getElementById("emptyState");
+
+  const normalized = normalizeText(query);
+
+  if (
+    !normalized &&
+    selectedCategory === "ALL" &&
+    !forceShowAll
+  ) {
+
+    initial.classList.remove("hidden");
+    header.classList.add("hidden");
+    empty.classList.add("hidden");
+    grid.replaceChildren();
+
+    return;
+
+  }
+
+  if (query && !normalized) {
+
+    initial.classList.remove("hidden");
+    header.classList.add("hidden");
+    empty.classList.add("hidden");
+    grid.replaceChildren();
+
+    return;
+
+  }
+
+  const tokens = normalized.split(" ").filter(Boolean);
+
+  const filtered = certificates.filter(function(cert) {
+
+    const matchCategory =
+      selectedCategory === "ALL" ||
+      cert.category === selectedCategory;
+
+    const name = normalizeText(cert.name);
+
+    const matchName = tokens.every(function(token) {
+
+      return name.includes(token);
+
+    });
+
+    return matchCategory && matchName;
+
+  });
+
+  renderResults(filtered);
+
+}
+
+// ================================================
+// PAPAR SEMUA NAMA
+// ================================================
+
+function showAllNames() {
+
+  selectedCategory = "ALL";
+
+  forceShowAll = true;
+
+  document.getElementById("searchInput").value = "";
+
+  document.querySelectorAll(".cat-btn").forEach(function(btn) {
+
+    const active = btn.dataset.cat === "ALL";
+
+    btn.classList.toggle("active", active);
+
+    btn.setAttribute("aria-pressed", String(active));
+
+  });
+
+  handleSearch();
+
+}
+
+// ================================================
+// CARIAN PANTAS
+// ================================================
+
+function quickFill(name) {
+
+  forceShowAll = false;
+
+  document.getElementById("searchInput").value = name;
+
+  handleSearch();
+
+}
+
+// ================================================
+// PADAM CARIAN
+// ================================================
+
+function clearSearch() {
+
+  forceShowAll = false;
+
+  const input = document.getElementById("searchInput");
+
+  input.value = "";
+
+  input.focus();
+
+  handleSearch();
+
+}
+
+// ================================================
+// PAPARKAN HASIL CARIAN
+// ================================================
+
+function renderResults(list) {
+
+  const initial = document.getElementById("initialState");
+  const header = document.getElementById("resultsHeader");
+  const grid = document.getElementById("resultsGrid");
+  const empty = document.getElementById("emptyState");
+
+  initial.classList.add("hidden");
+
+  grid.replaceChildren();
+
+  if (list.length === 0) {
+
+    header.classList.add("hidden");
+
+    empty.classList.remove("hidden");
+
+    return;
+
+  }
+
+  empty.classList.add("hidden");
+
+  header.classList.remove("hidden");
+
+  document.getElementById("resultsCountText").textContent =
+    "Dijumpai " + list.length + " rekod sijil";
+
+  const fragment = document.createDocumentFragment();
+
+  list.forEach(function(cert) {
+
+    const majelis = cert.category === "MAJLIS";
+
+    const card = document.createElement("div");
+
+    card.className =
+      "bg-white rounded-3xl p-5 border border-stone-200 shadow-sm hover:shadow-md transition flex flex-col gap-4";
+
+    const label = document.createElement("span");
+
+    label.className = majelis
+
+      ? "self-start px-3 py-1 rounded-xl bg-pastel-peach text-pastel-peachDark text-xs font-bold"
+
+      : "self-start px-3 py-1 rounded-xl bg-pastel-lavender text-pastel-lavenderDark text-xs font-bold";
+
+    label.textContent = majelis
+
+      ? "Pantun Majelis"
+
+      : "Pantun Talibun";
+
+    const name = document.createElement("h4");
+
+    name.className =
+      "text-lg font-bold text-slate-800 break-words";
+
+    name.textContent = cert.name;
+
+    const description = document.createElement("p");
+
+    description.className =
+      "text-xs text-slate-500";
+
+    description.textContent =
+      "Antologi Puisi Antarabangsa • e-Sijil";
+
+    const actions = document.createElement("div");
+
+    actions.className =
+      "flex flex-wrap gap-2 pt-3 border-t border-stone-100 mt-auto";
+
+    const view = document.createElement("button");
+
+    view.className =
+      "flex-1 rounded-xl bg-pastel-mintDark text-white px-3 py-3 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 hover:opacity-90";
+
+    view.innerHTML =
+      '<i data-lucide="eye" class="w-4 h-4"></i> Lihat Sijil';
+
+    view.addEventListener("click", function() {
+
+      lastPreviewTrigger = view;
+
+      openPreview(cert);
+
+    });
+
+    const download = document.createElement("a");
+
+    download.href = cert.downloadLink;
+
+    download.target = "_blank";
+
+    download.rel = "noopener noreferrer";
+
+    download.className =
+      "flex-1 rounded-xl bg-pastel-sand text-slate-700 px-3 py-3 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 hover:bg-amber-100";
+
+    download.innerHTML =
+      '<i data-lucide="download" class="w-4 h-4"></i> Muat Turun';
+
+    actions.append(view, download);
+
+    card.append(label, name, description, actions);
+
+    fragment.appendChild(card);
+
+  });
+
+  grid.appendChild(fragment);
+
+  refreshIcons();
+
+}
+
+// ================================================
+// PRATONTON SIJIL
+// ================================================
+
+function openPreview(cert) {
+
+  document.getElementById("modalCertName").textContent =
+    cert.name;
+
+  document.getElementById("modalCertCategory").textContent =
+    cert.category === "MAJLIS"
+    ? "Pantun Majelis"
+    : "Pantun Talibun";
+
+  document.getElementById("previewFrame").src =
+    cert.previewLink;
+
+  document.getElementById("downloadBtn").href =
+    cert.downloadLink;
+
+  document.getElementById("openDriveBtn").href =
+    cert.gdLink;
+
+  const modal = document.getElementById("previewModal");
+
+  modal.classList.remove("hidden");
+
+  modal.classList.add("flex");
+
+  document.body.style.overflow = "hidden";
+
+  modal.querySelector("button").focus();
+
+  refreshIcons();
+
+}
+
+function closePreview() {
+
+  const modal = document.getElementById("previewModal");
+
+  modal.classList.add("hidden");
+
+  modal.classList.remove("flex");
+
+  document.getElementById("previewFrame")
+    .removeAttribute("src");
+
+  document.body.style.overflow = "";
+
+  if (lastPreviewTrigger) {
+
+    lastPreviewTrigger.focus();
+
+  }
+
+}
+
+document.addEventListener("keydown", function(event) {
+
+  const modal = document.getElementById("previewModal");
+
+  if (
+    event.key === "Escape" &&
+    !modal.classList.contains("hidden")
+  ) {
+
+    closePreview();
+
+  }
+
+});
+
+document.getElementById("previewModal")
+  .addEventListener("click", function(event) {
+
+    if (event.target === this) {
+
+      closePreview();
+
+    }
+
+  });
+
+</script>
+
 </body>
 </html>
